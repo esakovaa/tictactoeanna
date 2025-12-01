@@ -46,29 +46,25 @@ if __name__ == "__main__":
     #Show what Player1 chose
     print(f"Player 1 chose:", p1, ". The Player 2 plays with", p2)
 
-
     #Game entry
     def take_turn1():
         slot = input()
         row, col = positions[slot]
         board_list[row][col] = p1
         return board_list
-    
+
     def take_turn2():
         slot = input()
         row, col = positions[slot]
         board_list[row][col] = p2
         return board_list
     
-
     #Check win 
     def check_win():
         if board_list[0][0] == board_list[0][1] == board_list[0][2] or board_list[1][0] == board_list[1][1] == board_list[1][2] or board_list[2][0] == board_list[2][1] == board_list[2][2] or board_list[0][0] == board_list[1][0] == board_list[2][0] or board_list[0][1] == board_list[1][1] == board_list[2][1] or board_list[0][2] == board_list[1][2] == board_list[2][2] or board_list[0][0] == board_list[1][1] == board_list[2][2] or board_list[0][2] == board_list[1][1] == board_list[2][0]:
             return True
         else:
             return False
-    
-    check_win()
 
     #Game cycle 
     while any(cell in "abcdefghk" for row in board_list for cell in row):
